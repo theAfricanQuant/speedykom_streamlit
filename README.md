@@ -33,6 +33,8 @@ Before you begin, install these three essential tools:
 
 **UV** is an extremely fast Python package installer and resolver for creating virtual environments and managing dependencies.
 
+🔗 **Learn more:** [github.com/astral-sh/uv](https://github.com/astral-sh/uv)
+
 **macOS / Ubuntu (Shell):**
 ```bash
 curl -LsSf https://astral.sh/uv/install.sh | sh
@@ -284,8 +286,10 @@ quarto preview your-document.qmd
 
 #### Permanent Fix (Add to ~/.zshrc)
 
-Open `~/.zshrc`:
+Open `~/.zshrc` in your preferred editor:
 ```bash
+nvim ~/.zshrc
+# or use nano if you prefer
 nano ~/.zshrc
 ```
 
@@ -410,6 +414,8 @@ Here's why each dependency is included in `pyproject.toml`:
 - **UV:** [github.com/astral-sh/uv](https://github.com/astral-sh/uv)
 - **Quarto:** [quarto.org](https://quarto.org/)
 - **Streamlit:** [streamlit.io](https://streamlit.io/)
+- **Neovim:** [neovim.io](https://neovim.io/)
+  - 📺 [The Only Video You Need to Get Started with Neovim](https://youtu.be/m8C0Cq9Uv9o)
 
 ---
 
