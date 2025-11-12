@@ -1,149 +1,166 @@
-Streamlit Presentations with Quarto & UV
+# 🚀 Streamlit Presentations with Quarto & UV
 
-This project provides a setup for building and running Streamlit applications, designed to be embedded within Quarto presentations. It is configured to use UV (by Astral) for high-performance Python environment and package management.
+<div align="center">
 
-This guide will walk you through setting up your environment on Windows, macOS, or Ubuntu, installing dependencies, and running your applications.
+![Python](https://img.shields.io/badge/Python-3.12-3776AB?style=for-the-badge&logo=python&logoColor=white)
+![Streamlit](https://img.shields.io/badge/Streamlit-FF4B4B?style=for-the-badge&logo=streamlit&logoColor=white)
+![Quarto](https://img.shields.io/badge/Quarto-75AADB?style=for-the-badge&logo=quarto&logoColor=white)
+![UV](https://img.shields.io/badge/UV-Package_Manager-6B47ED?style=for-the-badge)
 
-1. Prerequisites
+</div>
 
-Before you begin, you need three tools installed on your system: UV, Quarto, and Git.
+> ✨ **A blazing-fast setup for building and running Streamlit applications embedded within Quarto presentations, powered by UV for high-performance Python environment management.**
 
-💻 Install UV (by Astral)
+---
 
-uv is an extremely fast Python package installer and resolver. We will use it to create our virtual environment and all dependencies.
+## 📋 Table of Contents
 
-macOS / Ubuntu (Shell):
+- [💻 Prerequisites](#-prerequisites)
+- [🛠️ Project Setup](#️-project-setup)
+- [📁 Project Structure](#-project-structure)
+- [▶️ Running Applications](#️-running-applications)
+- [🔧 Troubleshooting](#-troubleshooting)
+- [📦 Dependencies](#-dependencies)
+- [🔗 References](#-references)
 
-curl -LsSf [https://astral.sh/uv/install.sh](https://astral.sh/uv/install.sh) | sh
+---
 
+## 💻 Prerequisites
 
-macOS (Homebrew):
+Before you begin, install these three essential tools:
 
+### 🔷 Install UV (by Astral)
+
+**UV** is an extremely fast Python package installer and resolver for creating virtual environments and managing dependencies.
+
+**macOS / Ubuntu (Shell):**
+```bash
+curl -LsSf https://astral.sh/uv/install.sh | sh
+```
+
+**macOS (Homebrew):**
+```bash
 brew install uv
+```
 
+**Windows (PowerShell):**
+```powershell
+powershell -c "Invoke-RestMethod -Uri https://astral.sh/uv/install.ps1 -OutFile uv-install.ps1; .\uv-install.ps1; Remove-Item uv-install.ps1"
+```
 
-Windows (PowerShell):
+---
 
-powershell -c "Invoke-RestMethod -Uri [https://astral.sh/uv/install.ps1](https://astral.sh/uv/install.ps1) -OutFile uv-install.ps1; .\uv-install.ps1; Remove-Item uv-install.ps1"
+### 📚 Install Quarto
 
+**Quarto** is the open-source scientific and technical publishing system for rendering presentations.
 
-📚 Install Quarto
+📥 **Installation:** Download the installer for your OS from the [Quarto Get Started](https://quarto.org/docs/get-started/) page.
 
-Quarto is the open-source scientific and technical publishing system that will render your presentation.
-
-Installation: Download the installer for your OS from the Quarto Get Started page.
-
-Check Installation: To confirm Quarto is installed correctly, run:
-
+✅ **Check Installation:**
+```bash
 quarto check
+```
 
+---
 
-📦 Install Git
+### 📦 Install Git
 
-Git is a version control system used to "clone" (download) this project from a repository.
+**Git** is a version control system for cloning this project.
 
-macOS (Homebrew):
-
+**macOS (Homebrew):**
+```bash
 brew install git
+```
 
-
-Ubuntu (apt):
-
+**Ubuntu (apt):**
+```bash
 sudo apt update
 sudo apt install git
+```
 
+**Windows:**
 
-Windows:
-Download and run the official installer from git-scm.com.
+📥 Download and run the official installer from [git-scm.com](https://git-scm.com).
 
-2. Project Setup with UV
+---
 
-Follow the path that best describes your situation.
+## 🛠️ Project Setup
 
-Path A: You have this project (e.g., cloned from Git)
+Choose the path that best describes your situation:
 
-This is the fastest way to get started.
+### 🎯 Path A: Clone Existing Project (Recommended)
 
-Clone the Project
-Open your terminal, navigate to where you want to store the project, and use git clone.
+> **⚡ Fastest way to get started!**
 
-git clone [https://github.com/theAfricanQuant/speedykom_streamlit.git](https://github.com/theAfricanQuant/speedykom_streamlit.git)
+#### 1️⃣ Clone the Project
 
+```bash
+git clone https://github.com/theAfricanQuant/speedykom_streamlit.git
+```
 
-Navigate to the Project Folder
-(The folder might be named speedykom_streamlit based on the repo name)
+#### 2️⃣ Navigate to Project Folder
 
+```bash
 cd speedykom_streamlit
+```
 
+#### 3️⃣ Create Virtual Environment
 
-Create the Virtual Environment
-This command creates a new virtual environment named .venv in your current directory, using Python 3.12.
-
+```bash
 uv venv -p 3.12
+```
 
+#### 4️⃣ Activate the Environment
 
-Activate the Environment
-You must activate the environment in your shell session to use it.
-
-macOS / Ubuntu (Bash/Zsh):
-
+**macOS / Ubuntu (Bash/Zsh):**
+```bash
 source .venv/bin/activate
+```
 
-
-Windows (PowerShell):
-
+**Windows (PowerShell):**
+```powershell
 .venv\Scripts\Activate.ps1
+```
 
-
-Windows (Command Prompt / cmd):
-
+**Windows (Command Prompt):**
+```cmd
 .venv\Scripts\activate.bat
+```
 
+> 💡 **Tip:** You should see `(.venv)` at the start of your shell prompt.
 
-You should see (.venv) appear at the start of your shell prompt.
+#### 5️⃣ Install All Dependencies
 
-Install All Dependencies
-Use uv pip sync to install all packages listed in pyproject.toml. This command is extremely fast and ensures your environment exactly matches the project's requirements.
-
+```bash
 uv pip sync
+```
 
+✨ **Done!** Your environment is ready.
 
-Path B: Starting a new project from scratch
+---
 
-Use these steps if you don't have a pyproject.toml file and want to create this project from zero.
+### 🆕 Path B: Start New Project from Scratch
 
-Create and Enter Your Project Folder
+#### 1️⃣ Create and Enter Project Folder
 
+```bash
 mkdir streamlit_presentations
 cd streamlit_presentations
+```
 
+#### 2️⃣ Initialize Project
 
-Initialize the Project and Virtual Environment
-The uv init command will create both a pyproject.toml file and a .venv virtual environment using Python 3.12.
-
+```bash
 uv init -p 3.12
+```
 
+#### 3️⃣ Activate Environment
 
-Activate the Environment
+*(Same as Path A, Step 4)*
 
-macOS / Ubuntu (Bash/Zsh):
+#### 4️⃣ Add All Dependencies
 
-source .venv/bin/activate
-
-
-Windows (PowerShell):
-
-.venv\Scripts\Activate.ps1
-
-
-Windows (Command Prompt / cmd):
-
-.venv\Scripts\activate.bat
-
-
-Add All Dependencies
-Now, use uv add to install all the packages from the original pyproject.toml file.
-
+```bash
 # Core Streamlit & Quarto dependencies
 uv add streamlit jupyter ipykernel nbformat notebook pyyaml
 
@@ -152,43 +169,61 @@ uv add catboost dhis2 dhis2-py google-genai joblib kaggle lab matplotlib numpy o
 
 # Other tools
 uv add python-dotenv
+```
 
+> 📝 **Note:** `uv add` automatically updates `pyproject.toml` and installs packages.
 
-Note: uv add automatically adds the packages to your pyproject.toml and installs them.
+---
 
-3. Create Your Project Structure
+## 📁 Project Structure
 
-For this workshop, let's create a few directories to organize your apps.
+Organize your apps into daily folders:
 
-# Run these commands from your project's root folder
-mkdir day_1
-mkdir day_2
-mkdir day_3
+```bash
+mkdir day_1 day_2 day_3
+```
 
+📂 **Project Layout:**
+```
+streamlit_presentations/
+├── day_1/
+│   ├── app1.py
+│   ├── app2.py
+│   └── ...
+├── day_2/
+├── day_3/
+└── pyproject.toml
+```
 
-You can now start adding your Streamlit app files (e.g., app1.py, app2.py) inside these folders.
+---
 
-4. Running Your Applications
+## ▶️ Running Applications
 
-There are two primary ways to run your apps: directly with the streamlit command (while the venv is active) or by using uv run.
+### 🎯 Option 1: Using `uv run` (Recommended)
 
-Option 1: Using uv run (Recommended)
+> ✅ **Best practice:** No need to activate venv manually!
 
-The uv run command executes a command using the virtual environment's packages, even if the venv isn't activated. This is a very robust way to ensure you're always using the correct dependencies.
+```bash
+# Run a Streamlit app
+uv run streamlit run day_1/app1.py
 
-# Example for a more complex app
-uv run streamlit run day_3/prognosis_web_app.py
+# Run Quarto preview
+uv run quarto preview your-document.qmd
+```
 
+---
 
-Option 2: Using streamlit run (Venv Active)
+### 🎯 Option 2: Direct `streamlit run` (Venv Active)
 
-If you have already activated your environment (you see (.venv) in your prompt), you can call streamlit directly.
+Make sure your virtual environment is active first `(.venv)`:
 
-Here are some examples for the day_1 apps:
+```bash
+# Activate first!
+source .venv/bin/activate  # macOS/Linux
+# or
+.venv\Scripts\Activate.ps1  # Windows
 
-# Make sure your .venv is active first!
-# source .venv/bin/activate (or Windows equivalent)
-
+# Run apps
 streamlit run day_1/app1.py
 streamlit run day_1/app2.py
 streamlit run day_1/app3.py
@@ -199,63 +234,63 @@ streamlit run day_1/app7.py
 streamlit run day_1/app8.py
 streamlit run day_1/app9.py
 streamlit run day_1/app10.py
+```
 
+---
 
-Running the Quarto Presentation
+### 📊 Running Quarto Presentations
 
-To render your Quarto document and preview it in a browser, run:
-
+```bash
 # Using uv run (Recommended)
 uv run quarto preview your-document.qmd
 
-# Or, if your venv is active
+# Or with active venv
 quarto preview your-document.qmd
+```
 
+---
 
-5. Addendum: Fixing Python Path & Quarto Issues
+## 🔧 Troubleshooting
 
-The Problem: You have activated your .venv (you see (.venv) in your prompt), but when you run quarto preview or streamlit run, you get an error that the package isn't found, or the app uses your system-wide Python.
+### ⚠️ The Problem
 
-The Cause: This happens because Quarto (and sometimes your shell) is finding your system's Python in your PATH before it finds your virtual environment's Python.
+Your `.venv` is activated, but Quarto or Streamlit can't find packages or uses system Python.
 
-Here are platform-specific fixes.
+### ✅ The Easiest Fix (All Platforms)
 
-The Easiest Fix (All Platforms)
+**Always use `uv run`** — it handles everything automatically:
 
-The simplest solution is to stop activating your environment and always use uv run. This command automatically runs your command within the context of the .venv, solving all path issues.
-
-# This always works
+```bash
 uv run streamlit run day_1/app1.py
-
-# This also always works
 uv run quarto preview your-document.qmd
+```
 
+---
 
-For macOS & Linux Users (zsh/bash)
+### 🍎 macOS & Linux (zsh/bash)
 
-If you prefer to manually activate your environment, you may need to explicitly tell Quarto which Python to use.
+#### Quick Fix (Current Session Only)
 
-Quick Fix (For your current terminal session)
-
-Run these commands every time you start working on the project.
-
-# 1. Activate your virtual environment
+```bash
+# 1. Activate venv
 source .venv/bin/activate
 
-# 2. Tell Quarto to use the venv's Python
+# 2. Set Quarto Python path
 export QUARTO_PYTHON=$(which python)
 
-# 3. Now run Quarto
+# 3. Run Quarto
 quarto preview your-document.qmd
+```
 
+#### Permanent Fix (Add to ~/.zshrc)
 
-Permanent Fix (Recommended for zsh users)
+Open `~/.zshrc`:
+```bash
+nano ~/.zshrc
+```
 
-To avoid typing this every time, you can add a smart function to your ~/.zshrc file that handles activation and sets the QUARTO_PYTHON variable automatically.
-
-Add this function to your ~/.zshrc file:
-Open ~/.zshrc in a text editor (e.g., nano ~/.zshrc) and add the following code block at the end.
-
+Add this function:
+```bash
 # Smart venv activator for Quarto projects
 activate_venv() {
     if [ -d ".venv" ]; then
@@ -271,50 +306,51 @@ activate_venv() {
         return 1
     fi
 }
+```
 
-
-Reload your Zsh configuration:
-Run this in your terminal to apply the changes.
-
+Reload configuration:
+```bash
 source ~/.zshrc
+```
 
-
-How to Use:
-Now, when you cd into your project folder, just run the new command:
-
+**Usage:**
+```bash
+cd your-project
 activate_venv
+```
 
+---
 
-This will activate the venv and set the Quarto path correctly in one step.
+### 🪟 Windows (PowerShell)
 
-For Windows Users (PowerShell)
+#### Quick Fix (Current Session Only)
 
-The problem and solution are similar for Windows.
-
-Quick Fix (For your current PowerShell session)
-
-Run these commands every time you start working on the project.
-
-# 1. Activate your virtual environment
+```powershell
+# 1. Activate venv
 .\.venv\Scripts\Activate.ps1
 
-# 2. Tell Quarto to use the venv's Python
+# 2. Set Quarto Python path
 $env:QUARTO_PYTHON = (Get-Command python).Source
 
-# 3. Now run Quarto
+# 3. Run Quarto
 quarto preview your-document.qmd
+```
 
+#### Permanent Fix (Add to PowerShell Profile)
 
-Permanent Fix (Recommended for PowerShell users)
+Open profile:
+```powershell
+notepad $PROFILE
+```
 
-You can add a function to your PowerShell $PROFILE (the equivalent of .zshrc).
+If file doesn't exist, create it first:
+```powershell
+New-Item -Path $PROFILE -Type File -Force
+notepad $PROFILE
+```
 
-Find & Open Your Profile:
-Run notepad $PROFILE in PowerShell. If it says the file doesn't exist, run New-Item -Path $PROFILE -Type File -Force first, then run notepad $PROFILE again.
-
-Add this function to your $PROFILE file:
-Paste the following code into the Notepad file and save it.
-
+Add this function:
+```powershell
 # Smart venv activator for Quarto projects
 function activate_venv {
     if (Test-Path .\.venv\Scripts\Activate.ps1) {
@@ -329,35 +365,64 @@ function activate_venv {
         Write-Warning "✗ No virtual environment found"
     }
 }
+```
 
+Reload profile:
+```powershell
+. $PROFILE
+```
 
-Reload your PowerShell profile:
-Close and reopen PowerShell, or run . $PROFILE in your current session.
+> ⚠️ **Note:** If you get a script execution error, run this once:
+> ```powershell
+> Set-ExecutionPolicy RemoteSigned -Scope CurrentUser
+> ```
 
-(Note: If you get an error about scripts being disabled, run this command once: Set-ExecutionPolicy RemoteSigned -Scope CurrentUser and press 'Y' to approve.)
-
-How to Use:
-Now, when you cd into your project folder, just run the new command:
-
+**Usage:**
+```powershell
+cd your-project
 activate_venv
+```
 
+---
 
-6. Why These Dependencies?
+## 📦 Dependencies
 
-The pyproject.toml file includes several key packages. Here’s why they are necessary:
+Here's why each dependency is included in `pyproject.toml`:
 
-streamlit: The core library for building your interactive web applications.
+| Package | Purpose |
+|---------|---------|
+| 🎨 **streamlit** | Core library for building interactive web applications |
+| 📓 **jupyter, ipykernel, nbformat** | Python execution engine for Quarto code blocks |
+| 📄 **pyyaml** | Reading YAML configuration in Quarto documents |
+| 🐼 **pandas, numpy** | Data manipulation and numerical computing |
+| 📊 **matplotlib, seaborn** | Data visualization |
+| 🤖 **scikit-learn** | Machine learning toolkit |
+| 🚀 **catboost, optuna** | Advanced ML models and hyperparameter optimization |
+| 🔬 **dhis2, dhis2-py** | Health information system integration |
+| 🤖 **google-genai** | Google AI integration |
+| 🔧 **joblib, kaggle, lab** | Job parallelization, Kaggle API, and Jupyter Lab |
+| 🔑 **python-dotenv** | Environment variable management |
 
-jupyter, ipykernel, nbformat: Provides the "kernel" (the Python execution engine) that Quarto uses to run your Python code blocks within the .qmd file.
+---
 
-pyyaml: A library for reading YAML files. Quarto documents use a YAML header (at the top, between ---) for configuration.
+## 🔗 References
 
-(Other packages): The file also includes a robust set of tools for data science (pandas, numpy, scikit-learn), plotting (matplotlib, seaborn), and machine learning (catboost, optuna), making this a complete environment for data analysis and presentation.
+- **UV:** [github.com/astral-sh/uv](https://github.com/astral-sh/uv)
+- **Quarto:** [quarto.org](https://quarto.org/)
+- **Streamlit:** [streamlit.io](https://streamlit.io/)
 
-7. References
+---
 
-UV: https://github.com/astral-sh/uv
+## 📄 License
 
-Quarto: https://quarto.org/
+This project is provided as-is for educational and development purposes.
 
-Streamlit: https://streamlit.io/
+---
+
+<div align="center">
+
+### 🌟 Star this repo if you found it helpful!
+
+**Made with ❤️ using Streamlit, Quarto, and UV**
+
+</div>
