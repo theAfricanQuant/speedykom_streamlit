@@ -51,11 +51,8 @@ Follow these steps to create a new virtual environment, activate it, and install
     This project requires Python 3.12 or newer (as defined in `pyproject.toml`). Use `uv` to create a virtual environment named `.venv` using Python 3.12.
 
     ```bash
-    # This command finds your Python 3.12 installation
-    uv venv -p 3.12
-
-    # If that fails, you can try `python3.12`
-    # uv venv -p python3.12
+    # This installs Python 3.12 in your new environment
+    uv init -p 3.12
     ```
 
 2.  **Activate the Environment**
